@@ -1,0 +1,31 @@
+name: READV fork checks
+
+"on":
+  push:
+    branches: [codex/iouringfs-readv-ci]
+
+permissions:
+  contents: read
+
+jobs:
+  readv:
+    if: github.repository == 'Yukinoshita03/gvisor'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out READV patch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b7fb7f9f3e261a6542e0f06414fcfe4083603740
+          persist-credentials: false
+      - name: Run io_uring syscall tests on systrap
+        run: >-
+          make syscall-tests
+          TARGETS=//test/syscalls:iouring_test_runsc_systrap_shared
+          OPTIONS='--test_output=all --nocache_test_results'
+      - name: Run source lint
+        if: success() || failure()
+        run: make lint
+      - name: Run C++ lint
+        if: success() || failure()
+        run: make lint-cc
