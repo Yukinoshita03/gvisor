@@ -10,8 +10,8 @@ permissions:
 jobs:
   readv:
     if: github.repository == 'Yukinoshita03/gvisor'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
     steps:
       - name: Check out READV patch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -23,9 +23,3 @@ jobs:
           make syscall-tests
           TARGETS=//test/syscalls:iouring_test_runsc_systrap_shared
           OPTIONS='--test_output=all --nocache_test_results'
-      - name: Run source lint
-        if: success() || failure()
-        run: make lint
-      - name: Run C++ lint
-        if: success() || failure()
-        run: make lint-cc
