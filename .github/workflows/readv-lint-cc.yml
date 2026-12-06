@@ -1,0 +1,22 @@
+name: READV full C++ lint
+
+"on":
+  push:
+    branches: [codex/iouringfs-readv-lint]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-cc:
+    if: github.repository == 'Yukinoshita03/gvisor'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out READV patch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: b7fb7f9f3e261a6542e0f06414fcfe4083603740
+          persist-credentials: false
+      - name: Run full C++ lint
+        run: make lint-cc
